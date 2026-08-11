@@ -2,6 +2,7 @@ name: Reusable Python CI
 
 on:
   workflow_call:
+
     inputs:
       python-version:
         required: false
@@ -12,9 +13,17 @@ on:
       training-secret:
         required: false
 
+    outputs:
+      python-version-used:
+        description: "Python version requested by the consumer"
+        value: ${{ jobs.python-ci.outputs.python-version-used }}
+
 jobs:
   python-ci:
     runs-on: ubuntu-latest
+
+    outputs:
+      python-version-used: ${{ steps.set-output.outputs.python-version-used }}
 
     steps:
       - name: Run Python check
@@ -31,3 +40,8 @@ jobs:
             echo "Secret was NOT received"
             exit 1
           fi
+
+      - name: Set workflow output
+        id: set-output
+        run: |
+          echo "python-version-used=${{ inputs.python-version }}" >> "$GITHUB_OUTPUT"
