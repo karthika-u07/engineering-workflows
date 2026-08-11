@@ -1,0 +1,14 @@
+name: Reusable Python CI
+
+on:
+  workflow_call:
+
+jobs:
+  python-ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run Python check
+        run: |
+          echo "Running reusable Python CI"
+          python --version
