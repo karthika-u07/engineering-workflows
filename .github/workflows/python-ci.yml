@@ -1,4 +1,5 @@
 name: Reusable Python CI
+
 on:
   workflow_call:
     inputs:
@@ -6,6 +7,11 @@ on:
         required: false
         type: string
         default: "3.12"
+
+    secrets:
+      training-secret:
+        required: false
+
 jobs:
   python-ci:
     runs-on: ubuntu-latest
@@ -16,3 +22,12 @@ jobs:
           echo "Running reusable Python CI"
           echo "Requested Python version: ${{ inputs.python-version }}"
           python --version
+
+      - name: Check secret
+        run: |
+          if [ -n "${{ secrets.training-secret }}" ]; then
+            echo "Secret was received successfully"
+          else
+            echo "Secret was NOT received"
+            exit 1
+          fi
